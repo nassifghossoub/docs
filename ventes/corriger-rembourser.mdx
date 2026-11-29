@@ -1,6 +1,6 @@
 ---
-title: "Corriger, rembourser ou supprimer une vente"
-description: "Trois façons de réparer une erreur, et leurs effets sur le stock et l'argent."
+title: "Corriger, retourner, rembourser ou supprimer une vente"
+description: "Quatre façons de réparer une vente, et leurs effets sur le stock et l'argent."
 icon: "undo-2"
 keywords: ["modifier", "corriger", "rembourser", "retour", "annuler", "supprimer"]
 ---
@@ -13,14 +13,35 @@ Toutes ces actions se font depuis **Ventes** → cliquez sur la vente.
 
 <Info>Si un panier était en cours, MonPOS le met de côté tout seul. Il vous attend dans **En attente**. **Abandonner** quitte la modification sans rien changer.</Info>
 
-<Tip>Un client rapporte **une partie** des articles ? Modifiez la vente et baissez les quantités.</Tip>
+<Tip>Un client rapporte **une partie** des articles ? Utilisez plutôt **Retour** (ci-dessous) : la facture garde la trace de ce qui est revenu.</Tip>
+
+## Retour : le client rapporte un article
+
+Sur la facture, chaque ligne a un bouton **Retour**.
+
+1. Cliquez **Retour** sur la ligne de l'article rapporté ;
+2. tapez la **Quantité retournée** (par défaut 1) ;
+3. MonPOS affiche la **Valeur du retour**, ce qui est **déduit de ce que le client doit**, et ce qui est **rendu au client** avec la poche d'où sort l'argent ;
+4. un **Motif** si vous voulez, puis **Enregistrer le retour**.
+
+Ce qui se passe :
+
+- l'article **revient en stock** ;
+- **la ligne reste sur la facture**, avec la quantité qui reste et la mention « 1 retourné(s) » ;
+- le total de la facture baisse de la valeur du retour, et le bénéfice de la vente suit ;
+- **l'argent** : si le client doit encore quelque chose sur cette facture, le retour est d'abord **déduit de sa dette**. Le reste lui est **rendu**, et sort **de la poche avec laquelle il a payé** : une vente payée par Wave est remboursée depuis Wave, pas depuis les espèces ;
+- la facture montre un bloc **Retours** : la date, ce qui est revenu, sa valeur, et où est allé l'argent.
+
+<Info>Une remise sur toute la facture est partagée : un article retourné rend sa part, remise déduite. Quand tout est retourné, le client récupère exactement ce qu'il a payé.</Info>
+
+<Note>Le bouton **Retour** demande le même droit que **Rembourser**. Un échantillon ou une vente déjà remboursée ne se retourne pas.</Note>
 
 ## Rembourser : annuler toute la vente
 
 **Rembourser**, puis confirmez. Pour toute la vente :
 
 - les articles **reviennent en stock** ;
-- l'argent déjà encaissé est **rendu** et sort de la caisse ;
+- l'argent déjà encaissé est **rendu**, et sort **de la poche avec laquelle le client a payé** (Wave, Orange Money, espèces…) ;
 - la dette restante, s'il y en a une, est annulée.
 
 La vente reste visible avec le statut **Remboursée**.
@@ -33,10 +54,11 @@ La vente reste visible avec le statut **Remboursée**.
   C'est définitif. Seul le [Journal d'activité](/administration/journal) en garde une copie. Réservé par défaut à l'administrateur.
 </Danger>
 
-| | Modifier | Rembourser | Supprimer |
-|---|---|---|---|
-| Garde le numéro | ✓ | ✓ | — |
-| Stock | ajusté | revient | revient |
-| Argent | ajusté | rendu | retiré |
-| Reste dans les rapports | ✓ | comme remboursée | — |
-| Droit nécessaire | Modifier une vente | Rembourser | Supprimer |
+| | Modifier | Retour | Rembourser | Supprimer |
+|---|---|---|---|---|
+| Garde le numéro | ✓ | ✓ | ✓ | — |
+| Stock | ajusté | l'article revient | tout revient | tout revient |
+| Argent | ajusté | déduit de la dette, puis rendu | rendu | retiré |
+| La ligne reste sur la facture | — | ✓ | ✓ | — |
+| Reste dans les rapports | ✓ | ✓, sans l'article retourné | comme remboursée | — |
+| Droit nécessaire | Modifier une vente | Rembourser | Rembourser | Supprimer |
