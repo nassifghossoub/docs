@@ -24,6 +24,7 @@ Une carte par poche avec son solde actuel et la date du dernier comptage.
 Choisissez la période (Aujourd'hui, 7 jours, Ce mois, Mois dernier, Personnalisé) et une poche, ou toutes.
 
 - Avec une poche : **Solde d'ouverture**, **Entrées**, **Sorties**, **Solde de clôture**.
+- Avec **Toutes** : les **Entrées**, les **Sorties** et le **Net** sont ceux de la **caisse** (espèces, Wave, Orange Money…). Le coffre est compté **à part**, sur une bande sombre juste dessous : **Mis au coffre**, **Repris**, **Sorti du coffre**.
 - Le tableau liste chaque mouvement : vente, dette encaissée, remboursement, achat fournisseur, dépense, argent ajouté ou retiré… avec qui l'a fait.
 
 ## Ajouter ou retirer de l'argent
@@ -48,13 +49,30 @@ Dans le bloc **Coffre** de la page Caisse, choisissez :
 - **Reprendre** : l'argent revient du coffre dans une poche (**Vers**). Le **code du coffre** est demandé.
 - **Sortir** : l'argent quitte la boutique (le propriétaire le prend, un dépôt en banque…). Tapez le **Montant**, **Pourquoi il sort**, le **code du coffre**, puis **Sortir du coffre**.
 
-Mettre ou reprendre ne change pas l'argent de la boutique : c'est compté dans **Entre poches**, ni entré ni sorti. Une sortie compte dans les **Sorties**.
+Mettre ou reprendre ne change pas l'argent de la boutique : c'est compté dans **Entre poches**, ni entré ni sorti.
+
+Une **sortie du coffre** sort du **coffre**, jamais de la caisse : les espèces et les autres poches ne bougent pas. Dans le tableau, la ligne s'appelle **Sortie du coffre** et porte l'étiquette sombre **Coffre**. Avec **Toutes**, elle n'est pas dans les **Sorties** de la caisse : elle est comptée sur la bande **Coffre - sur la période**, sous **Sorti du coffre**.
 
 <Warning>
   Rien ne sort du coffre sans son code. Un administrateur le choisit dans [Paramètres → POS](/administration/parametres) (**Code du coffre**, 4 à 8 chiffres). Sans code, on peut mettre de l'argent au coffre mais rien ne peut en sortir. On ne peut jamais sortir plus que ce que le coffre contient.
 </Warning>
 
-<Info>Chaque entrée, sortie et chaque code faux est noté dans le [Journal d'activité](/administration/journal). Une ligne du coffre ne se modifie pas avec ✎. Pour compter le coffre, utilisez **Déclarer un solde** sur sa carte.</Info>
+<Info>Chaque entrée, sortie et chaque code faux est noté dans le [Journal d'activité](/administration/journal). Pour compter le coffre, utilisez **Déclarer un solde** sur sa carte.</Info>
+
+### Corriger ou supprimer une ligne du coffre
+
+Un montant mal tapé, la mauvaise poche, le mauvais jour, ou une ligne faite par erreur ? Dans le tableau des mouvements, au bout de chaque ligne du coffre (**Mis au coffre**, **Repris du coffre**, **Sortie du coffre**) :
+
+- **✎ Corriger** : changez le **Montant**, la poche (**Depuis** ou **Vers**), le **Motif** ou la **Note**, la **Date**, tapez le **code du coffre**, puis **Enregistrer** ;
+- **la corbeille, Supprimer** : la fenêtre dit où l'argent revient (dans le coffre, ou dans la poche d'où il venait). Tapez le **code du coffre**, puis **Supprimer**.
+
+Une ligne « Mis au coffre » ou « Repris du coffre » touche deux poches : les deux sont corrigées ou supprimées ensemble. Le coffre, les poches et les rapports suivent tout de suite.
+
+<Warning>
+  Le code du coffre est demandé à chaque correction et à chaque suppression. MonPOS refuse ce qui laisserait le coffre **en dessous de zéro** (par exemple supprimer un dépôt dont l'argent est déjà ressorti) : corrigez d'abord la sortie faite depuis.
+</Warning>
+
+<Info>Le [Journal d'activité](/administration/journal) garde la ligne telle qu'elle était : « Coffre : ligne corrigée (avant → après) » ou « Coffre : ligne supprimée », avec qui l'a fait et quand.</Info>
 
 ## Corriger un mouvement
 
@@ -71,6 +89,6 @@ Le solde de la poche, les **Entrées / Sorties** de la période et les rapports 
 
 <Info>Chaque correction est notée dans le [Journal d'activité](/administration/journal) : « Mouvement de caisse corrigé », avec qui l'a faite, quand, et l'ancienne valeur → la nouvelle.</Info>
 
-<Note>Le ✎ n'apparaît que sur l'argent ajouté ou retiré. Une vente, une dépense ou un achat se corrige depuis sa propre page. Un transfert entre poches ne se modifie pas.</Note>
+<Note>Ce ✎ n'apparaît que sur l'argent ajouté ou retiré. Une ligne du coffre a son propre ✎ et sa corbeille, avec le code du coffre ([voir plus haut](#corriger-ou-supprimer-une-ligne-du-coffre)). Une vente, une dépense ou un achat se corrige depuis sa propre page. Un transfert entre poches ne se modifie pas.</Note>
 
 <Warning>Si la poche a été comptée (**Déclarer un solde**) après le mouvement corrigé, le solde actuel part de ce comptage et ne bouge pas. Seuls les chiffres de la période d'avant changent.</Warning>
